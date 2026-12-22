@@ -6,7 +6,7 @@
 
 ## Core Philosophy & Syntax
 
-XScript follows a strict, clean **C-style (`{/}`)** syntax (`{ }`, `//`, `/* */`) with C#-like type declarations (`Type name = value;`). There are no `let`, `var`, `fn`, or `while` keywords—everything in the language is declared as a data type.
+XScript follows a strict, clean **C-style (`{/}`)** syntax (`{ }`, `//`, `/* */`, `++`, `--`) with C#-like type declarations (`Type name = value;`). There are no `let`, `var`, `fn`, or `while` keywords—everything in the language is declared as a data type.
 
 ### 1. Data Types & Read-Only (`RO`) Modifier
 * **Primitive Types:** `Int`, `Float`, `String`, `Bool`
@@ -40,7 +40,7 @@ Function power_of_two = {
 
 Function main = {
     Float result = power_of_two(5.0);
-    xs.console.write(result);
+    log(result);
 };
 ```
 
@@ -56,8 +56,8 @@ Int counter = 0;
 Loop create_all = {
     xs.loops.stop.set(this, finished); // Stops when 'finished' becomes true
 
-    counter = counter + 1;
-    xs.console.write(counter);
+    counter++;
+    log(counter);
 
     if (counter >= 10) {
         finished = true;
