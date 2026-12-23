@@ -67,6 +67,20 @@ Loop create_all = {
 create_all(); // Starts executing when called by name
 ```
 
+### 4. `Class` as a Data Type
+Classes are also declared as first-class data types using the `Class` keyword and assigned to an identifier. Properties, methods (`Function`), and loops (`Loop`) are defined inside its block scope.
+
+```csharp
+Class Player = {
+    String name = "Hero";
+    Int health = 100;
+
+    Function take_damage = {
+        xs.functions.parameter.create(this, Int amount);
+        health = health - amount;
+    };
+};
+```
 
 ## Universal Application Format (`.xsa`)
 
