@@ -81,6 +81,19 @@ Class Player = {
     };
 };
 ```
+### 5. `List` as a Data Type (with Index `-1` Type Metadata)
+Lists are declared using the `List` data type. Unlike standard arrays, an XScript `List` reserves index `-1` as metadata storing the data type of its elements, while actual items are zero-indexed starting at `0`.
+
+```csharp
+List scores; // Declaration without initial assignment
+scores[-1] = Int; // Sets element data type at index -1
+
+scores[0] = 10;
+scores[1] = 20;
+
+log(scores[0]);  // Outputs: 10
+log(scores[-1]); // Outputs: Int
+```
 
 ## Universal Application Format (`.xsa`)
 
