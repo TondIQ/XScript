@@ -1,1 +1,1 @@
-log("hello");
+neznamy_prikaz()
