@@ -47,7 +47,7 @@ Function main = {
 ---
 
 ### 3. `Loop` as a Data Type
-Loops are declared using the `Loop` data type and execute immediately upon definition. Their termination condition is bound by reference to a `Bool` variable via `xs.loops.stop.set()`.
+Loops are declared using the `Loop` data type and stored by name. Unlike traditional loops that run automatically, an XScript `Loop` only executes when explicitly invoked by its identifier (just like a `Function`). Their termination condition is bound by reference to a `Bool` variable via `xs.loops.stop.set()`.
 
 ```csharp
 Bool finished = false;
@@ -62,10 +62,11 @@ Loop create_all = {
     if (counter >= 10) {
         finished = true;
     }
-}; // Starts executing immediately
+};
+
+create_all(); // Starts executing when called by name
 ```
 
----
 
 ## Universal Application Format (`.xsa`)
 
