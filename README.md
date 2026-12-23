@@ -47,7 +47,7 @@ Function main = {
 ---
 
 ### 3. `Loop` as a Data Type
-Loops are declared using the `Loop` data type and execute immediately upon definition. Their termination condition is bound by reference to a `Bool` variable via `xs.loops.stop.set()`.
+Loops are declared using the `Loop` data type and stored by name. Unlike traditional loops that run automatically, an XScript `Loop` only executes when explicitly invoked by its identifier (just like a `Function`). Their termination condition is bound by reference to a `Bool` variable via `xs.loops.stop.set()`.
 
 ```csharp
 Bool finished = false;
@@ -62,10 +62,38 @@ Loop create_all = {
     if (counter >= 10) {
         finished = true;
     }
-}; // Starts executing immediately
+};
+
+create_all(); // Starts executing when called by name
 ```
 
----
+### 4. `Class` as a Data Type
+Classes are also declared as first-class data types using the `Class` keyword and assigned to an identifier. Properties, methods (`Function`), and loops (`Loop`) are defined inside its block scope.
+
+```csharp
+Class Player = {
+    String name = "Hero";
+    Int health = 100;
+
+    Function take_damage = {
+        xs.functions.parameter.create(this, Int amount);
+        health = health - amount;
+    };
+};
+```
+### 5. `List` as a Data Type (with Index `-1` Type Metadata)
+Lists are declared using the `List` data type. Unlike standard arrays, an XScript `List` reserves index `-1` as metadata storing the data type of its elements, while actual items are zero-indexed starting at `0`.
+
+```csharp
+List scores; // Declaration without initial assignment
+scores[-1] = Int; // Sets element data type at index -1
+
+scores[0] = 10;
+scores[1] = 20;
+
+log(scores[0]);  // Outputs: 10
+log(scores[-1]); // Outputs: Int
+```
 
 ## Universal Application Format (`.xsa`)
 
