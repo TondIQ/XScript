@@ -117,11 +117,11 @@ XScript compiles programs into the **`.xsa` (XScript Application)** format—a s
 ---
 
 ## Roadmap
+- [x] Language design & `{ / }` syntax specification (`RO`, `Function`, `Loop`, `Class`, `List`)
+- [x] Lexer (Tokenizer) implementation in C#
+- [x] Basic Parser & syntax error counter (`Danny Error`)
+- [ ] Full multi-line file processing & statement parsing
+- [ ] Semantic Analyzer & Type Checker (enforcing `RO`, `List[-1]` metadata, and type safety)
+- [ ] Numeric Bytecode Generator (compiling `.xs` into opcode instructions)
+- [ ] `xs.cs` Runtime / Virtual Machine (executing numeric opcodes)
 
-- [x] Language design & `{/}` syntax specification
-- [x] `.xsa` polyglot binary format architecture
-- [ ] Lexer (Tokenizer) implementation
-- [ ] Parser & AST (Abstract Syntax Tree)
-- [ ] Type Checker (enforcing `RO`, `Function`, and `Loop` rules)
-- [ ] Compiler backend & `.xsa` packager
-- [ ] Native Win32 / POSIX FFI runtime
